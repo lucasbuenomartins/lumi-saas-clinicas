@@ -31,13 +31,13 @@
 
 | # | Premissa | Por quê | Como reverter |
 |---|---|---|---|
-| P1 | Nome provisório "Lumi" e paleta verde-azulada | Precisava de identidade para o design system | Tokens em `apps/web/src/styles/index.css` e textos |
+| P1 | Nome provisório "Lumi" e paleta em tons de rosa e lilás | Precisava de identidade para o design system | Tokens em `apps/web/src/styles/index.css` e textos |
 | P2 | Mercado inicial: Brasil, pt-BR, fuso America/Sao_Paulo, moeda BRL | Pedido em pt-BR | Fuso por unidade já existe no modelo |
 | P3 | Empresa (tenant) → várias unidades; clientes pertencem à empresa (compartilhados entre unidades) | Cliente costuma ser atendido em mais de uma unidade | Filtro por unidade preferida já existe |
 | P4 | Uma pessoa pode trabalhar em várias clínicas com o mesmo login (escolhe a clínica ao entrar) | Profissionais autônomos atendem em mais de um lugar | — |
 | P5 | Funções (roles) por empresa, criadas a partir de modelos editáveis; atribuídas por unidade ou "todas as unidades" | Pedido: permissões por função, unidade e ação | — |
 | P6 | O responsável pela conta (owner) tem sempre todas as permissões | Evita a clínica perder acesso à própria conta | — |
-| P7 | Envio por WhatsApp/SMS **não** está integrado: convites geram link para compartilhar manualmente. **E-mail não é canal de contato** (decisão do cliente); o e-mail serve só para login e, opcionalmente, como dado de cadastro | Sem integração real, não fingimos envio | Interface de envio prevista (Etapa 6) |
+| P7 | Envio por WhatsApp/SMS **não** está integrado: convites geram link para compartilhar manualmente. **E-mail não é canal de contato** (decisão de produto); o e-mail serve só para login e, opcionalmente, como dado de cadastro | Sem integração real, não fingimos envio | Interface de envio prevista (Etapa 6) |
 | P8 | Cobrança do SaaS manual (sem gateway) | Idem | Interface de cobrança prevista |
 | P9 | Módulo desativado: 90 dias em somente leitura (consulta e exportação), depois oculto com dados preservados | Pedido: regras claras após desativação | Constante `READ_ONLY_GRACE_DAYS` |
 | P10 | Conta cancelada: 90 dias para exportação; prontuários seguem a política de retenção contratual | Prazos legais variam; precisam de validação jurídica | Ver pergunta Q2 |
