@@ -1,72 +1,66 @@
-# Lumi — gestão para clínicas de estética
+# Lumi: gestão para clínicas de estética
 
-SaaS modular para clínicas e estabelecimentos de estética: núcleo (clientes, equipe, unidades, permissões), agenda e atendimento, anamnese e prontuário, financeiro, estoque, CRM e relatórios — contratados separadamente ou em pacotes.
+SaaS modular para clínicas de estética. A clínica começa pelo núcleo (clientes, equipe, unidades e permissões) e contrata só os módulos de que precisa.
 
-> **Situação:** Etapa 1 entregue (núcleo, design system, permissões, contratação de módulos, painel do SaaS, tours, novidades e cadastro de clientes). Os demais módulos aparecem como "Em construção" quando contratados. Veja [docs/09-etapas-e-criterios.md](docs/09-etapas-e-criterios.md).
+> **Situação:** Etapa 1 de 6 entregue. Agenda, prontuário, financeiro, estoque, relacionamento e relatórios ainda não foram construídos e aparecem como "Em breve" no sistema.
 
-Documentação de produto e arquitetura: [docs/](docs/README.md).
+**Projeto próprio de [Lucas Martins](https://github.com/lucasbuenomartins), Product Owner.** Conduzo o produto e uso IA generativa (Claude) para documentar e programar.
 
-## Stack
+## O que já funciona
 
-TypeScript · pnpm workspaces · Fastify 5 · PostgreSQL 16 (RLS) · Drizzle · Zod · React 19 · Vite · React Router 7 · TanStack Query · Tailwind · Radix · Vitest · Playwright.
+- **Clientes:** cadastro com aviso de duplicidade, busca sem acento, etiquetas, aniversariantes, consentimentos e exportação
+- **Equipe e permissões:** acesso por função e por unidade, com dados de saúde fora das funções comerciais
+- **Contratação por módulo:** planos, limites e regras do que acontece quando um módulo é desativado
+- **Painel do SaaS:** empresas, planos, módulos e novidades
+- **Adoção:** tour guiado em cada tela e aviso de novidades após o login
+- **Acesso:** funciona no computador, no tablet e no celular, com tema claro e escuro
 
-```
-apps/api          API (monólito modular) — src/modules/<módulo>
-apps/web          Aplicação web (clínicas em /, painel do SaaS em /admin)
-packages/shared   Catálogo de módulos, permissões, tours, novidades, schemas e validadores
-e2e               Testes ponta a ponta (desktop, tablet, celular)
-docs              Produto, arquitetura, regras e critérios
-```
+## Documentação de produto
 
-## Instalação automática no Windows
+| Documento | O que tem |
+|---|---|
+| [Visão e premissas](docs/01-visao-e-premissas.md) | Para quem é, princípios, premissas e perguntas em aberto |
+| [Regras de negócio](docs/07-regras-de-negocio.md) | Agenda, pacotes, financeiro, estoque, prontuário e CRM |
+| [Etapas e critérios de aceite](docs/09-etapas-e-criterios.md) | Roadmap, escopo da Etapa 1 e como cada critério foi verificado |
+| [Perfis e permissões](docs/03-perfis-e-permissoes.md) | O que cada função vê e faz |
 
-Abra o **PowerShell** e cole:
+A lista completa está em [docs](docs/README.md).
 
-```powershell
-powershell -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/lucasbuenomartins/456/claude/saas-clinicas-estetica-gtdb2q/scripts/instalar-windows.ps1 | iex"
-```
+## Por que começar pelo cadastro de clientes
 
-O script instala Node.js, Git e Docker Desktop (via `winget`), baixa o projeto em `%USERPROFILE%\lumi`, sobe o banco, cria os dados de demonstração e abre http://localhost:5173. Se o Docker Desktop acabou de ser instalado, reinicie o computador, abra o Docker Desktop uma vez e rode o comando de novo.
+O cliente é a identidade única usada por todos os outros módulos. Começar por ele permitiu validar cedo o isolamento entre empresas, as permissões e o tour. Serviços e profissionais ficaram para a Etapa 2, porque suas regras nascem junto com a agenda.
 
-## Como rodar no seu computador
+## Como rodar
 
-Pré-requisitos: [Node.js 22+](https://nodejs.org), pnpm (`npm install -g pnpm`) e [Docker Desktop](https://www.docker.com/products/docker-desktop/) (para o banco de dados).
+Você precisa de [Node.js 22+](https://nodejs.org), pnpm e [Docker Desktop](https://www.docker.com/products/docker-desktop/).
 
 ```bash
-git clone https://github.com/lucasbuenomartins/456.git
-cd 456
-git checkout claude/saas-clinicas-estetica-gtdb2q
+git clone https://github.com/lucasbuenomartins/lumi-saas-clinicas.git
+cd lumi-saas-clinicas
 pnpm install
-cp .env.example .env        # no Windows (PowerShell): copy .env.example .env
-docker compose up -d        # sobe o PostgreSQL já com papéis e bancos criados
+cp .env.example .env
+docker compose up -d
 pnpm db:migrate
-pnpm db:seed                # dados de demonstração
-pnpm dev                    # API em :3333 e web em :5173
+pnpm db:seed
+pnpm dev
 ```
 
-Sem Docker, com PostgreSQL 16 instalado no Linux: use `pnpm db:setup` no lugar de `docker compose up -d`.
+Abra http://localhost:5173. Os dados são fictícios e a senha de demonstração é `Senha@123`.
 
-Acesse http://localhost:5173. Senha de todos os usuários de demonstração: `Senha@123`.
-
-| Quem | E-mail | O que ver |
+| Perfil | E-mail | O que ver |
 |---|---|---|
-| Responsável (Bella Pele, plano Completo, 2 unidades) | ana@bellapele.com.br | Tudo, inclusive plano e funções |
-| Secretária (só Unidade Centro) | carla@bellapele.com.br | Clientes, cadastro rápido |
-| Profissional (Bella Pele **e** Aurora) | julia@bellapele.com.br | Escolha de clínica; consulta sem cadastrar |
-| Financeiro | marcos@bellapele.com.br | Sem exportar clientes |
-| Comercial (Unidade Jardins) | paula@bellapele.com.br | CPF mascarado, sem dados de saúde |
-| Gestor | roberto@bellapele.com.br | Equipe e funções, sem dados de saúde |
-| Responsável (Aurora, plano Essencial, em teste) | bianca@aurora.com.br | Módulos não contratados, limite de unidades |
-| Suporte da plataforma | admin@plataforma.local → http://localhost:5173/admin | Empresas, planos, módulos, novidades |
+| Responsável | ana@bellapele.com.br | Tudo, inclusive plano e funções |
+| Secretária | carla@bellapele.com.br | Clientes e cadastro rápido |
+| Profissional | julia@bellapele.com.br | Escolha de clínica e consulta |
+| Comercial | paula@bellapele.com.br | CPF mascarado, sem dados de saúde |
+| Suporte da plataforma | admin@plataforma.local | Painel do SaaS, em `/admin` |
 
-## Testes
+## Tecnologia
+
+TypeScript, React, Fastify, PostgreSQL, Drizzle, Tailwind, Vitest e Playwright. Os dados de cada empresa são isolados no próprio banco (Row Level Security). Detalhes em [arquitetura](docs/05-arquitetura.md).
 
 ```bash
 pnpm typecheck
-pnpm test                               # shared (regras), api (contra PostgreSQL real), web (cobertura de tours)
-pnpm --filter @clinica/e2e test         # Playwright: sobe API e web em portas próprias com banco clinica_e2e
+pnpm test
+pnpm e2e
 ```
-
-## Segurança — resumo
-
-Isolamento por empresa com Row Level Security e papel de banco sem `BYPASSRLS`; autorização no servidor negando por padrão (sessão → situação da conta → módulo → permissão); Argon2id; cookies httpOnly; proteção CSRF por origem; rate limit em autenticação; auditoria append-only sem dados sensíveis; idempotência e concorrência otimista. Detalhes em [docs/05-arquitetura.md](docs/05-arquitetura.md). Esses recursos apoiam a LGPD, mas não garantem conformidade por si só.
