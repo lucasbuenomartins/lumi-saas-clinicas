@@ -1,5 +1,5 @@
 # Instala e abre o Lumi no Windows.
-# Como usar: abra o PowerShell e cole a linha do README (seção "Instalação automática no Windows").
+# Como usar: baixe este arquivo e execute-o no PowerShell.
 # Pode ser executado de novo sem problema: pula o que já estiver instalado.
 
 # Erros são verificados passo a passo (no Windows PowerShell 5.1, "Stop" interrompe em avisos de programas externos).
@@ -46,11 +46,11 @@ if (-not $dockerOk) {
 
 Passo "Baixando o projeto"
 $pasta = Join-Path $HOME "lumi"
-if (-not (Test-Path $pasta)) { git clone https://github.com/lucasbuenomartins/456.git $pasta }
+if (-not (Test-Path $pasta)) { git clone https://github.com/lucasbuenomartins/lumi-saas-clinicas.git $pasta }
 Set-Location $pasta
-git fetch origin claude/saas-clinicas-estetica-gtdb2q
-git checkout claude/saas-clinicas-estetica-gtdb2q
-git pull origin claude/saas-clinicas-estetica-gtdb2q
+git fetch origin main
+git checkout main
+git pull origin main
 
 Passo "Instalando dependências"
 pnpm install
